@@ -1,0 +1,85 @@
+/* The game and site use the same three rows of eight numbered crayons. */
+.about .hero{padding-block:clamp(28px,4.4vw,60px);grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:6%}
+#color-luli{--ink:#30304f;--paper:#fffcf0;--purple:#7040d6;position:relative;isolation:isolate;width:100%;max-width:568px;margin-inline:auto;overflow:hidden;border:3px solid #fff8;border-radius:34px;background:linear-gradient(#8ae1ff,#d8f6ff 56%,#fff2c7 85%);color:var(--ink);box-shadow:0 24px 70px #02051866,0 0 70px #8a60ff22;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.paint-top{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:20px 22px 0}
+#paint-heading{font-size:clamp(22px,2vw,28px);font-weight:830;line-height:1.15;letter-spacing:-.025em}
+#paint-tip{margin-top:4px;color:#344365;font-size:15px;font-weight:550;line-height:1.35;text-wrap:pretty}
+.paint-actions{display:flex;gap:9px;flex:none}
+.paint-actions button,.paint-next{display:grid;place-items:center;background:var(--paper);border:2.3px solid var(--ink);border-radius:50%;box-shadow:0 3px 0 var(--ink);width:44px;height:44px}
+.paint-actions svg{width:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}
+.paint-actions button:disabled{opacity:.46;cursor:default;box-shadow:none}
+#color-luli button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+#color-luli button:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+.paint-scene{position:relative;isolation:isolate;margin-block:0 6px}
+.paint-scene::before,.paint-scene::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:35%;aspect-ratio:2;left:-8%;top:28%;background:radial-gradient(circle at 30% 60%,white 35%,transparent 36%),radial-gradient(circle at 59% 78%,white 33%,transparent 34%),radial-gradient(circle at 78% 103%,white 25%,transparent 26%);border-radius:60% 60% 13% 12%;opacity:.83;mask-image:linear-gradient(#000 68%,transparent)}
+.paint-scene::after{left:auto;right:-8%;transform:scaleX(-1);top:54%;width:39%}
+.luli-art{display:block;margin:auto;width:min(90%,376px);height:auto;overflow:visible;filter:drop-shadow(0 4px 0 #8576bd29)}
+.luli-art [data-part]{cursor:crosshair;outline:none;touch-action:manipulation}
+.luli-art [data-part].dark-wax{stroke:#555573}
+.luli-art [data-part]:focus-visible{stroke:#743bec;stroke-width:7px;filter:drop-shadow(0 0 4px #fff)}
+.paint-tools{position:relative;display:flex;align-items:center;gap:clamp(4px,1vw,12px);height:110px;padding:0 4% 0 3.5%;background:linear-gradient(#fffef6,#ffeacb);border-top:2px solid #ecbb88;border-radius:28px 28px 0 0}
+.paint-next{width:clamp(46px,5.4vw,61px);height:73px;border-radius:17px;background:#ffe078;align-content:center;gap:4px;flex:none;font:800 14px/1 ui-rounded,system-ui,sans-serif}
+.paint-next svg{width:82%;max-width:42px}
+.paint-pens{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-self:stretch;gap:0}
+.paint-pens button{display:flex;position:relative;justify-content:center;align-items:flex-end;min-width:0;border-radius:20px;touch-action:manipulation}
+.paint-pens button span{display:flex;align-items:center;flex-direction:column;position:relative;gap:6px;background:linear-gradient(90deg,#19114325,#fff5 20%,transparent 37% 78%,#2219332e),var(--wax);color:var(--ink);border:2px solid;border-bottom:0;border-radius:6px 6px 0 0;width:min(85%,40px);height:62%;transition:height .16s ease;box-shadow:inset 0 5px #fff4,inset 0 8px #30294950}
+.paint-pens button span::before,.paint-pens button span::after{content:"";position:absolute;left:0;right:0;height:23px;bottom:100%;background:var(--ink);clip-path:polygon(0 100%,29% 12%,39% 1%,61% 1%,71% 12%,100% 100%)}
+.paint-pens button span::after{background:linear-gradient(100deg,#fff9,transparent 66%,#26224a34),var(--wax);bottom:calc(100% + 2px);height:19px;left:2px;right:2px}
+.paint-pens button b{display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1.8px solid;aspect-ratio:1;width:min(94%,26px);font:850 clamp(13px,1.36vw,17px)/1 ui-rounded,system-ui,sans-serif}
+.paint-pens button i{display:grid;place-items:center;height:17px;margin-top:8px;font-weight:900;line-height:1;font-style:normal;color:white;text-shadow:0 1px 2px #1516399c}
+.paint-pens button[aria-pressed=true] span{height:78%;box-shadow:0 0 0 3px white,0 0 0 5px #7945cd44,inset 0 4px #fff5,inset 0 7px #30294950}
+.paint-pens [aria-pressed=true][data-effect=""] i::before{content:"✓";color:#fff;text-shadow:0 1px 3px #19163c,0 0 3px #19163c}
+.paint-pens [data-effect=rainbow] span{background:linear-gradient(#ff5e8d,#ffde4e,#80de73,#51eaff,#9057ff,#ff7db2)}
+.paint-pens [data-effect=rainbow] i::before{content:"";height:8px;width:16px;border-radius:16px 16px 0 0;border:3px solid #fff;border-bottom:0;box-shadow:0 -2px #e65980, inset 0 2px #3f8cff}
+.paint-pens [data-effect=glitter] i::before{content:"✦"}
+.paint-pens [data-effect=stars] i::before{content:"★";color:#ffe255}
+.paint-pens [data-effect=bubbles] i::before{content:"";width:12px;height:12px;background:#b0eeff;border-radius:50%;border:2px solid white;box-shadow:5px -4px 0 -3px white}
+@media(hover:hover){
+ .luli-art [data-part]:hover{stroke:#7143ce;filter:brightness(.97)}
+ .paint-pens button[aria-pressed=false]:hover span{height:69%}
+ .paint-next:hover,.paint-actions button:enabled:hover{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){.paint-pens button span{transition:none}}
+.about .game-view{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:6%;align-items:center}
+.about .game-view .columns{grid-template-columns:1fr;gap:20px}
+.about .game-view .columns p::before{height:4px;margin-bottom:9px}
+.about .pictures{padding-block:4%;max-width:445px;margin:auto}
+@media(max-width:800px){
+ .about .hero,.about .game-view{grid-template-columns:minmax(0,1fr);gap:24px}
+ .about .hero{padding-inline:0}
+ .about .lead{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:0 14px}
+ .about .lead .appicon{grid-row:1/3;width:76px;justify-self:end}
+ .about .lead .eyebrow{margin:0;text-align:start;font-size:15px}
+ .about .lead h1{font-size:48px;grid-column:2;text-align:start}
+ .about .lead>p:not(.eyebrow),.about .lead .actions{grid-column:1/-1}
+ .about .lead>p:not(.eyebrow){font-size:16px;line-height:1.45}
+ .about .lead .actions{display:none}
+ .about .game-view .pictures{order:2;width:min(92%,380px)}
+ .about main>.actions{justify-content:center}
+}
+@media(max-width:500px),(min-width:801px) and (max-width:940px){
+ #color-luli{border-radius:24px}
+ .paint-top{padding:14px 12px 0}
+ #paint-heading{font-size:21px}
+ #paint-tip{font-size:13px}
+ .paint-actions{gap:5px}
+ .paint-actions button{height:39px;width:39px}
+ .paint-tools{height:99px;padding-inline:2%;gap:4px}
+ .paint-pens button i{margin-top:6px;height:14px}
+ .paint-pens button span{gap:4px}
+ .paint-pens button b{border-width:1px}
+ .paint-pens button span::before{height:18px}
+ .paint-pens button span::after{height:14px}
+ .paint-next{width:42px;height:63px;border-radius:13px;font-size:12px}
+ .about .lead h1{font-size:39px}
+ .about .lead .appicon{width:62px}
+ .about .lead .eyebrow{font-size:14px}
+ .about .hero{gap:18px;padding-block:20px}
+}
+@media(max-width:365px){
+ .paint-pens button span{width:91%;border-width:1.6px}
+ .paint-pens button b{font-size:12px}
+ .paint-pens [data-effect=rainbow] i::before{width:11px}
+ .paint-next{width:37px}
+ .paint-actions button{width:35px;height:35px}
+}
