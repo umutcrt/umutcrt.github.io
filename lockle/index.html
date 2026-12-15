@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockle · What is the last digit?</title>
+<meta name="description" content="Play a one-move Lockle puzzle, then find four unique digits in eight tries on iPhone.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/lockle/icon.png">
+<link rel="canonical" href="https://umutcrt.github.io/lockle/">
+<meta property="og:title" content="Lockle · What is the last digit?">
+<meta property="og:description" content="Play a one-move Lockle puzzle, then find four unique digits in eight tries on iPhone.">
+<meta property="og:image" content="https://umutcrt.github.io/lockle/icon.png">
+<meta property="og:url" content="https://umutcrt.github.io/lockle/"><meta property="og:type" content="website">
+<style>:root{color-scheme:light dark;--paper:#f5f2e9;--card:#fffdf6;--ink:#182e32;--accent:#086559;--dim:#536567;--line:#dcded5;--amber:#9c420d;--gold:#f3b951;--lift:#192d342a;--button:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,footer,.hero,.info{width:min(1120px,91%);margin:auto}
+header,footer,nav,.brand,.tools,.store,.pick,.plays,.totals,.keys,.digits{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px;padding:24px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);text-decoration:none;font:900 32px/1 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;letter-spacing:-1.8px;direction:ltr}
+.brand b{color:var(--accent)}.brand img{width:48px;height:48px;margin-right:12px;border-radius:24%;box-shadow:0 2px 5px var(--lift)}
+nav,.tools{flex-wrap:wrap;gap:clamp(14px,3vw,34px)}
+nav a,footer a{font-size:.925rem;font-weight:650;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+select{background:var(--card);border-radius:16px;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.91rem;padding:10px;min-height:44px;max-width:155px}
+footer{color:var(--dim);border-top:1px solid var(--line);font-size:.89rem}
+.hero{min-height:min(75vh,820px);display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(50px,7vw,100px) 0}
+h1,h2,p{margin:0}
+h1,h2,.keys,.digits,.pick button,.total{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif}
+h1{font-size:clamp(2.35rem,5.25vw,4.9rem);line-height:1.065;font-weight:850;letter-spacing:-.048em;text-wrap:balance;overflow-wrap:anywhere}
+h1:lang(ar),.doc h1:lang(ar){line-height:1.38;letter-spacing:0}
+h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3rem,2vw,1.65rem);overflow-wrap:anywhere}
+.over{color:var(--accent);font-size:1rem;font-weight:740;margin-bottom:17px}
+.lede{font-size:1.18rem;color:var(--dim);max-width:39ch;margin:24px 0 30px;line-height:1.55}
+.store{gap:14px;justify-content:center;width:fit-content;border-radius:20px;padding:16px 26px;background:var(--accent);color:var(--button);font-weight:700;text-decoration:none;box-shadow:0 5px 9px var(--lift);min-height:54px}
+.store svg{flex:none}
+.puzzle{display:grid;justify-items:center;gap:14px;min-width:0}
+.lock{width:min(83%,344px);position:relative;aspect-ratio:1.32;container-type:inline-size;direction:ltr;margin-top:8px}
+.arch{position:absolute;top:0;left:24%;width:52%;height:59%;border-radius:55% 55% 0 0/62% 62% 0 0;background:linear-gradient(125deg,#48595d,#f7fefd 24%,#99acad 49%,#659193 65%,#eff8f4 88%);box-shadow:inset 0 0 0 1px #647276,inset 0 1.4cqw 1.4cqw #fff8;transition:transform .42s cubic-bezier(.18,1.5,.29,1)}
+.arch:before{content:"";position:absolute;inset:9cqw 9cqw -1px;background:var(--paper);border-radius:19cqw 19cqw 0 0;box-shadow:0 -1px 2px #1236}
+.open .arch{transform:translate(-5%,-13%) rotate(-15deg);transform-origin:12% 95%}
+.keys{position:absolute;bottom:0;width:100%;height:51%;background:linear-gradient(#56646d,#253239 56%,#131e25);border-radius:12cqw;box-shadow:inset 0 2px 2px #ffffff75,0 1.5cqw #10191f,0 4.5cqw 6cqw #18292d42;gap:1.25cqw;padding:4cqw 6cqw}
+.keys b,.digits b{flex:1;display:grid;place-items:center}
+.keys b{font-size:13.5cqw;line-height:1;height:100%;font-weight:850;border-radius:3cqw;color:#1b3034;background:linear-gradient(#a7aba1,#fffdf0 26%,#fffdf2 62%,#adb3ac);box-shadow:inset 1px 2px 2px #fff9,0 0 0 1cqw #0a1519}
+.keys b:last-child{background:linear-gradient(#be7c21,#ffce68 22%,#ffe8a6 52%,#ffc356 82%,#b97813)}
+.open .keys b{background:linear-gradient(#48917a,#b6f9d9 38%,#91dbb9 79%,#589180)}
+.clue{width:min(100%,432px);background:var(--card);border-radius:24px;padding:14px 16px;margin-top:18px;text-align:center;border:1px solid var(--line)}
+.clue small{font-weight:650;color:var(--dim)}
+.digits{width:min(232px,90%);gap:10px;margin:10px auto;direction:ltr}.digits b{font-size:1.65rem;line-height:1.85;background:var(--paper);border-radius:13px}
+.totals{gap:16px;justify-content:space-evenly;font-size:.96rem;line-height:1.25;color:var(--accent);font-weight:640}
+.totals span:first-child{color:var(--amber)}
+.pick{width:min(100%,432px);gap:14px;direction:ltr}
+.pick button{cursor:pointer;min-height:58px;flex:1;font-weight:760;font-size:1.6rem;color:var(--ink);background:var(--card);border:none;border-radius:18px;box-shadow:2px 5px 10px var(--lift),inset 1px 2px #fff2;transition:transform .18s}
+.pick button:hover{transform:translateY(-2px)}.pick button:active{transform:translateY(1px)}
+.pick button.wrong{color:var(--amber);box-shadow:inset 0 0 0 2px currentColor}
+.pick button.right{color:var(--button);background:var(--accent)}
+#reply{max-width:44ch;min-height:3.2em;text-align:center;color:var(--accent);font-weight:640}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:40px 0 58px;border-top:1px solid var(--line)}
+.info p,.doc p{margin-top:.75em;color:var(--dim)}
+.doc{width:min(90%,735px);margin:clamp(40px,6vw,80px) auto}.doc h1{font-size:clamp(2.1rem,4.8vw,3.7rem);margin-bottom:14px}
+.doc .over{font-size:.95rem;margin-bottom:1em}.doc section{padding:26px 0;border-top:1px solid var(--line);margin-top:8px}
+.doc .lead{font-size:1.13rem;padding:8px 0 24px;color:var(--ink)}
+.doc .links{display:flex;gap:18px;flex-wrap:wrap;font-size:.94rem;margin-top:12px}.doc a{overflow-wrap:anywhere}
+@media(max-width:780px){header{padding:16px 0;gap:8px}.brand{font-size:27px}.brand img{width:40px;height:40px;margin-right:9px}.tools{display:contents}.tools nav{display:none}
+.hero{grid-template-columns:1fr;gap:18px;text-align:center;padding:32px 0 28px}.intro{display:contents}.hero .over{margin:0}.hero .lede{margin:0 auto 4px;font-size:1.035rem;max-width:39ch}.hero h1{font-size:clamp(2.1rem,7.3vw,3.4rem)}.store{margin:auto;grid-row:5}.puzzle{gap:12px}
+.lock{width:min(68%,285px)}.clue{padding:10px 14px;margin-top:12px}.digits b{font-size:1.36rem}.pick button{min-height:52px}.digits{margin:6px auto}.info{grid-template-columns:1fr;gap:24px;padding:32px 0}footer{gap:8px;justify-content:center}footer nav{justify-content:center;gap:14px}footer nav a{font-size:.86rem}}
+@media(prefers-color-scheme:dark){:root{--paper:#172429;--card:#26373b;--ink:#fcf8ee;--accent:#78e3c8;--dim:#bdcecb;--amber:#ffbd72;--line:#394b4f;--button:#102a26;--lift:#030c1090}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+</style></head>
+<body data-title="title">
+<header><a class="brand" data-page href="/lockle/" dir="ltr"><img src="/lockle/icon.png" alt="" width="48" height="48">lockle<b>.</b></a><div class="tools"><nav><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></nav><select hidden id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ru" lang="ru">Русский</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option></select></div></header>
+<main><div class="hero"><div class="intro">
+<p class="over"><span data-t="tag">Four unique digits. Eight tries.</span></p><h1><span data-t="title">What is the last digit?</span></h1><p class="lede"><span data-t="hint">Choose the digit that fits both clues.</span></p><a class="store" href="https://apps.apple.com/app/id6764111010"><span data-t="store">View on the App Store</span><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<section class="puzzle" aria-labelledby="trial"><div class="lock" dir="ltr"><div class="arch"></div><div class="keys"><b>5</b><b>7</b><b>3</b><b id="last">?</b></div></div>
+<div class="clue"><small id="trial"><span data-t="ex">Example guess</span></small><div class="digits" dir="ltr"><b>7</b><b>5</b><b>0</b><b>8</b></div>
+<div class="totals"><span><bdi>○ 3</bdi> <span data-t="mis">Misplaced</span></span><span><bdi>✓ 0</bdi> <span data-t="exact">Exact</span></span></div></div>
+<div class="pick" hidden><button value="2">2</button><button value="0">0</button><button value="8">8</button></div>
+<p id="reply" role="status" aria-live="polite"><span data-t="practice">Practice · no credit used</span></p>
+<noscript><details><summary>Solution</summary>Only 0 fits. The 7, 5 and 0 all move, and 8 is absent.</details></noscript></section></div>
+<div class="info"><section><h2><span data-t="play">How to play</span></h2><p><span data-t="goal">Find four different digits in eight tries. Zero can come first.</span></p></section>
+<section><h2><span data-t="daily">Daily puzzle</span></h2><p><span data-t="dailyDesc">One free puzzle per day, separate from classic games. A new code appears at local midnight.</span></p></section>
+<section><h2><span data-t="edit">Edit a guess</span></h2><p><span data-t="howEdit">When the wheels are empty, tap a previous guess to reuse it. Swipe up or down on a filled wheel to change one digit.</span></p></section>
+</div></main>
+<footer><a data-page href="/"><span data-t="others">Other games</span></a><nav><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></nav><span>© 2026 Umut Cörüt</span></footer>
+<script type="application/json" id="text">{
+ "en": {
+  "daily": "Daily puzzle",
+  "dailyDesc": "One free puzzle per day, separate from classic games. A new code appears at local midnight.",
+  "edit": "Edit a guess",
+  "ex": "Example guess",
+  "exact": "Exact",
+  "goal": "Find four different digits in eight tries. Zero can come first.",
+  "hint": "Choose the digit that fits both clues.",
+  "howEdit": "When the wheels are empty, tap a previous guess to reuse it. Swipe up or down on a filled wheel to change one digit.",
+  "language": "Language",
+  "mis": "Misplaced",
+  "others": "Other games",
+  "play": "How to play",
+  "practice": "Practice · no credit used",
+  "priv": "Privacy policy",
+  "solved": "You cracked it.",
+  "store": "View on the App Store",
+  "support": "Support",
+  "tag": "Four unique digits. Eight tries.",
+  "title": "What is the last digit?",
+  "try": "Try another digit",
+  "why": "Only 0 fits. The 7, 5 and 0 all move, and 8 is absent.",
+  "with": "With this digit"
+ },
+ "tr": {
+  "daily": "Günün şifresi",
+  "dailyDesc": "Her gün klasik haklarından bağımsız bir ücretsiz şifre var. Şifre yerel saatle gece yarısında yenilenir.",
+  "edit": "Tahmini düzenle",
+  "ex": "Örnek tahmin",
+  "exact": "Doğru yerde",
+  "goal": "Sekiz denemede dört farklı rakamı bul. İlk rakam sıfır olabilir.",
+  "hint": "İki ipucuna da uyan rakamı seç.",
+  "howEdit": "Haneler boşken önceki bir satıra dokunarak o tahmini kopyala. Bir rakamı değiştirmek için yukarı veya aşağı kaydır.",
+  "language": "Dil",
+  "mis": "Yanlış yerde",
+  "others": "Diğer oyunlar",
+  "play": "Nasıl oynanır?",
+  "practice": "Alıştırma · Hak harcanmaz",
+  "priv": "Gizlilik politikası",
+  "solved": "Şifreyi çözdün.",
+  "store": "App Store’da gör",
+  "support": "Destek",
+  "tag": "Dört farklı rakam. Sekiz deneme.",
+  "title": "Son rakam hangisi?",
+  "try": "Başka bir rakam dene",
+  "why": "Yalnızca 0 uyuyor. 7, 5 ve 0 yer değiştiriyor. 8 şifrede yok.",
+  "with": "Bu rakamla"
+ },
+ "de": {
+  "daily": "Tagesrätsel",
+  "dailyDesc": "Ein kostenloses Tagesrätsel zusätzlich zum klassischen Modus. Um Mitternacht Ortszeit gibt es einen neuen Code.",
+  "edit": "Tipp bearbeiten",
+  "ex": "Beispieltipp",
+  "exact": "Richtiger Platz",
+  "goal": "Finde vier verschiedene Ziffern in acht Versuchen. Die Null darf vorne stehen.",
+  "hint": "Welche Ziffer passt zu beiden Hinweisen?",
+  "howEdit": "Tippe bei leeren Feldern auf einen früheren Tipp, um ihn zu übernehmen. Wische auf einer Ziffer nach oben oder unten, um sie zu ändern.",
+  "language": "Sprache",
+  "mis": "Falscher Platz",
+  "others": "Weitere Spiele",
+  "play": "Anleitung",
+  "practice": "Übung · kostenlos",
+  "priv": "Datenschutz",
+  "solved": "Du hast den Code geknackt.",
+  "store": "Im App Store ansehen",
+  "support": "Hilfe",
+  "tag": "Vier verschiedene Ziffern. Acht Versuche.",
+  "title": "Was ist die letzte Ziffer?",
+  "try": "Andere Ziffer probieren",
+  "why": "Nur 0 passt. 7, 5 und 0 wechseln die Position. Die 8 kommt nicht vor.",
+  "with": "Mit dieser Ziffer"
+ },
+ "fr": {
+  "daily": "Défi du jour",
+  "dailyDesc": "Un défi gratuit par jour en plus des parties classiques. Le code change à minuit, heure locale.",
+  "edit": "Modifier un essai",
+  "ex": "Exemple d’essai",
+  "exact": "Bien placés",
+  "goal": "Trouve quatre chiffres différents en huit essais. Le zéro peut être en tête.",
+  "hint": "Choisis le chiffre qui correspond aux deux indices.",
+  "howEdit": "Quand les cases sont vides, touche une ligne pour la reprendre. Fais glisser un chiffre vers le haut ou le bas pour le changer.",
+  "language": "Langue",
+  "mis": "Mal placés",
+  "others": "Autres jeux",
+  "play": "Règles",
+  "practice": "Entraînement · gratuit",
+  "priv": "Politique de confidentialité",
+  "solved": "Tu as déchiffré le code.",
+  "store": "Voir sur l’App Store",
+  "support": "Assistance",
+  "tag": "Quatre chiffres distincts. Huit essais.",
+  "title": "Quel est le dernier chiffre ?",
+  "try": "Essaie un autre chiffre",
+  "why": "Seul le 0 convient. Le 7, le 5 et le 0 changent de place. Le 8 est absent.",
+  "with": "Avec ce chiffre"
+ },
+ "es": {
+  "daily": "Reto diario",
+  "dailyDesc": "Un reto gratis al día además de las partidas clásicas. Nuevo código a medianoche, hora local.",
+  "edit": "Editar intento",
+  "ex": "Ejemplo de intento",
+  "exact": "Bien colocados",
+  "goal": "Encuentra cuatro cifras distintas en ocho intentos. El cero puede ir al principio.",
+  "hint": "Elige la cifra que encaja con las dos pistas.",
+  "howEdit": "Con las casillas vacías, toca un intento anterior para copiarlo. Desliza una cifra hacia arriba o abajo para cambiarla.",
+  "language": "Idioma",
+  "mis": "Mal colocados",
+  "others": "Otros juegos",
+  "play": "Cómo jugar",
+  "practice": "Práctica · sin gastar créditos",
+  "priv": "Política de privacidad",
+  "solved": "Descifraste el código.",
+  "store": "Ver en el App Store",
+  "support": "Ayuda",
+  "tag": "Cuatro cifras distintas. Ocho intentos.",
+  "title": "¿Cuál es la última cifra?",
+  "try": "Prueba con otra cifra",
+  "why": "Solo encaja el 0. El 7, el 5 y el 0 cambian de posición. El 8 no está.",
+  "with": "Con esta cifra"
+ },
+ "it": {
+  "daily": "Sfida del giorno",
+  "dailyDesc": "Una sfida gratuita al giorno oltre alle partite classiche. Il codice cambia a mezzanotte, ora locale.",
+  "edit": "Modifica un tentativo",
+  "ex": "Esempio di tentativo",
+  "exact": "Al posto giusto",
+  "goal": "Trova quattro cifre diverse in otto tentativi. Lo zero può essere la prima cifra.",
+  "hint": "Scegli la cifra che rispetta entrambi gli indizi.",
+  "howEdit": "Quando le caselle sono vuote, tocca un tentativo per copiarlo. Scorri verso l’alto o il basso su una cifra per cambiarla.",
+  "language": "Lingua",
+  "mis": "Fuori posto",
+  "others": "Altri giochi",
+  "play": "Come si gioca",
+  "practice": "Allenamento · nessun credito usato",
+  "priv": "Informativa sulla privacy",
+  "solved": "Hai decifrato il codice.",
+  "store": "Vedi sull’App Store",
+  "support": "Assistenza",
+  "tag": "Quattro cifre diverse. Otto tentativi.",
+  "title": "Qual è l’ultima cifra?",
+  "try": "Prova un’altra cifra",
+  "why": "Funziona solo lo 0. Il 7, il 5 e lo 0 cambiano posto. L’8 è assente.",
+  "with": "Con questa cifra"
+ },
+ "pt-BR": {
+  "daily": "Desafio diário",
+  "dailyDesc": "Um desafio grátis por dia além das partidas clássicas. O código muda à meia-noite, no horário local.",
+  "edit": "Editar palpite",
+  "ex": "Exemplo de palpite",
+  "exact": "Lugar certo",
+  "goal": "Descubra quatro dígitos diferentes em oito tentativas. O zero pode vir primeiro.",
+  "hint": "Escolha o dígito que combina com as duas pistas.",
+  "howEdit": "Com os campos vazios, toque em um palpite anterior para copiá-lo. Deslize o dígito para cima ou para baixo para trocá-lo.",
+  "language": "Idioma",
+  "mis": "Fora do lugar",
+  "others": "Outros jogos",
+  "play": "Como jogar",
+  "practice": "Treino · sem gastar créditos",
+  "priv": "Política de privacidade",
+  "solved": "Você decifrou o código.",
+  "store": "Ver na App Store",
+  "support": "Suporte",
+  "tag": "Quatro dígitos diferentes. Oito tentativas.",
+  "title": "Qual é o último dígito?",
+  "try": "Tente outro dígito",
+  "why": "Só o 0 funciona. O 7, o 5 e o 0 mudam de lugar. O 8 não aparece.",
+  "with": "Com esse dígito"
+ },
+ "ru": {
+  "daily": "Код дня",
+  "dailyDesc": "Каждый день доступна бесплатная задача помимо классических игр. Код меняется в полночь по местному времени.",
+  "edit": "Изменить вариант",
+  "ex": "Пример попытки",
+  "exact": "На месте",
+  "goal": "Угадайте четыре разные цифры за восемь попыток. Ноль может стоять первым.",
+  "hint": "Выберите цифру, которая подходит к обеим подсказкам.",
+  "howEdit": "Если поля пусты, коснитесь прошлой строки, чтобы скопировать её. Проведите вверх или вниз по цифре, чтобы изменить её.",
+  "language": "Язык",
+  "mis": "Не на месте",
+  "others": "Другие игры",
+  "play": "Как играть",
+  "practice": "Тренировка · без списания игр",
+  "priv": "Политика конфиденциальности",
+  "solved": "Код разгадан.",
+  "store": "Открыть в App Store",
+  "support": "Поддержка",
+  "tag": "Четыре разные цифры. Восемь попыток.",
+  "title": "Какая цифра последняя?",
+  "try": "Попробуйте другую цифру",
+  "why": "Подходит только 0. Цифры 7, 5 и 0 меняют места. Цифры 8 в коде нет.",
+  "with": "С этой цифрой"
+ },
+ "ja": {
+  "daily": "今日の問題",
+  "dailyDesc": "クラシックとは別に毎日1問無料で遊べます。現地時間の午前0時に新しい問題が出ます。",
+  "edit": "回答の編集",
+  "ex": "回答例",
+  "exact": "位置も正解",
+  "goal": "異なる4つの数字を8回以内に当てよう。先頭が0の場合もあります。",
+  "hint": "両方のヒントに合う数字を選ぼう。",
+  "howEdit": "入力欄が空のときは以前の回答をタップしてコピーできます。数字を上下にスワイプすると変更できます。",
+  "language": "言語",
+  "mis": "位置違い",
+  "others": "ほかのゲーム",
+  "play": "遊び方",
+  "practice": "練習 · 回数は減りません",
+  "priv": "プライバシーポリシー",
+  "solved": "暗証番号を解き明かしました。",
+  "store": "App Storeで見る",
+  "support": "サポート",
+  "tag": "異なる4つの数字。チャンスは8回。",
+  "title": "最後の数字は？",
+  "try": "別の数字を試そう",
+  "why": "条件に合うのは0だけです。7、5、0はすべて別の位置にあり、8は含まれません。",
+  "with": "この数字だと"
+ },
+ "ko": {
+  "daily": "오늘의 문제",
+  "dailyDesc": "클래식과 별도로 하루 한 문제를 무료로 풀 수 있어요. 현지 시각 자정에 새 문제가 나옵니다.",
+  "edit": "답 수정",
+  "ex": "예시 답안",
+  "exact": "위치도 일치",
+  "goal": "서로 다른 숫자 4개를 여덟 번 안에 맞히세요. 첫 숫자는 0일 수도 있어요.",
+  "hint": "두 단서에 모두 맞는 숫자를 고르세요.",
+  "howEdit": "입력란이 비어 있을 때 이전 답을 누르면 복사됩니다. 숫자를 위아래로 밀어 바꿀 수 있어요.",
+  "language": "언어",
+  "mis": "위치만 다름",
+  "others": "다른 게임",
+  "play": "게임 방법",
+  "practice": "연습 · 횟수 차감 없음",
+  "priv": "개인정보 처리방침",
+  "solved": "비밀번호를 풀었어요.",
+  "store": "App Store에서 보기",
+  "support": "지원",
+  "tag": "서로 다른 숫자 4개. 기회는 8번.",
+  "title": "마지막 숫자는 무엇일까요?",
+  "try": "다른 숫자를 써 보세요",
+  "why": "0만 맞아요. 7, 5, 0은 모두 위치가 다르고 8은 없어요.",
+  "with": "이 숫자를 넣으면"
+ },
+ "zh-Hans": {
+  "daily": "每日挑战",
+  "dailyDesc": "除经典模式外，每天还有一道免费谜题。当地时间午夜更新密码。",
+  "edit": "修改猜测",
+  "ex": "猜测示例",
+  "exact": "位置正确",
+  "goal": "在八次内猜出四个各不相同的数字。第一位可以是零。",
+  "hint": "选择同时符合两条线索的数字。",
+  "howEdit": "输入栏为空时，轻点之前的猜测即可复制。上下轻扫某个数字即可更改它。",
+  "language": "语言",
+  "mis": "位置不对",
+  "others": "其他游戏",
+  "play": "玩法",
+  "practice": "练习 · 不消耗次数",
+  "priv": "隐私政策",
+  "solved": "你破解了密码。",
+  "store": "在 App Store 查看",
+  "support": "支持",
+  "tag": "四个不同的数字，八次机会。",
+  "title": "最后一位是几？",
+  "try": "试试其他数字",
+  "why": "只有 0 符合条件。7、5 和 0 的位置都不对，8 不在密码中。",
+  "with": "选这个数字时"
+ },
+ "ar": {
+  "daily": "لغز اليوم",
+  "dailyDesc": "لغز مجاني كل يوم إضافة إلى الألعاب الكلاسيكية. يتغير الرمز عند منتصف الليل بالتوقيت المحلي.",
+  "edit": "تعديل المحاولة",
+  "ex": "مثال على محاولة",
+  "exact": "في مكانه",
+  "goal": "اكتشف أربعة أرقام مختلفة في ثماني محاولات. قد يكون الصفر أول رقم.",
+  "hint": "اختر الرقم الذي يناسب الدليلين.",
+  "howEdit": "عندما تكون الخانات فارغة اضغط على محاولة سابقة لنسخها. اسحب الرقم لأعلى أو لأسفل لتغييره.",
+  "language": "اللغة",
+  "mis": "في غير مكانه",
+  "others": "ألعاب أخرى",
+  "play": "طريقة اللعب",
+  "practice": "تدريب · دون استهلاك الرصيد",
+  "priv": "سياسة الخصوصية",
+  "solved": "اكتشفت الرمز.",
+  "store": "عرض في App Store",
+  "support": "الدعم",
+  "tag": "أربعة أرقام مختلفة. ثماني محاولات.",
+  "title": "ما الرقم الأخير؟",
+  "try": "جرّب رقمًا آخر",
+  "why": "الرقم 0 وحده يناسب الدليلين. تتغير أماكن 7 و5 و0 ولا يوجد 8 في الرمز.",
+  "with": "مع هذا الرقم"
+ }
+}</script>
+<script>(() => {
+  const languages = JSON.parse(document.getElementById('text').textContent);
+  const select = document.getElementById("lang");
+  const url = new URL(location.href);
+  const match = v => ({zh:'zh-Hans',pt:'pt-BR'}[v] || (Object.hasOwn(languages,v) && v));
+  const locale = v => match(String(v || '').toLowerCase().split(/[-_]/)[0]);
+  const pref = locale(url.searchParams.get("lang")) || (navigator.languages || [navigator.language]).map(locale).find(Boolean) || 'en';
+  let choice;
+  const all = sel => document.querySelectorAll(sel);
+  const puzzle = document.querySelector(".puzzle");
+  const buttons = all(".pick button");
+  function answer(i){
+    const t = languages[select.value];
+    choice = i;
+    const solved = i === 0;
+    document.querySelector("#last").textContent = String(i);
+    document.querySelector(".lock").classList.toggle('open',solved);
+    buttons.forEach(b => {
+      const selected = Number(b.value)===i;
+      b.classList.toggle('right',selected && solved);
+      b.classList.toggle('wrong',selected && !solved);
+      b.setAttribute('aria-pressed',String(selected));
+      b.setAttribute('aria-disabled',String(solved));
+    });
+    const trial = "7508", target = "573" + i;
+    let exact=0, misplaced=0;
+    [...trial].forEach((d,k)=>{ if(d===target[k])exact++;else if(target.includes(d))misplaced++; });
+    document.querySelector('#reply').textContent = solved ? t.solved+' '+t.why :
+      t.with+' '+i+' · '+t.mis+' '+misplaced+' · '+t.exact+' '+exact+'. '+t.try;
+  }
+  function display(code){
+    const t = languages[code];
+    select.value = code;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    select.setAttribute('aria-label', t.language);
+    all('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]});
+    document.title='Lockle · '+t[document.body.dataset.title];
+    all('a[data-page]').forEach(a=>{
+      const to = new URL(a.href);
+      to.searchParams.set('lang',code);
+      a.href=to.href;
+    });
+    const date = document.querySelector('time');
+    if(date) date.textContent=new Intl.DateTimeFormat(code,{dateStyle:'long',timeZone:'UTC'}).format(new Date(date.dateTime+'T00:00:00Z'));
+    if(puzzle && choice!==undefined)answer(choice);
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{if(choice!==0)answer(Number(b.value))}));
+  select.addEventListener('change',()=>{
+    const code=select.value;
+    display(code);
+    url.searchParams.set('lang',code);
+    if(location.protocol.startsWith('http'))history.replaceState(null,'',url);
+  });
+  display(pref);
+  select.hidden=false;
+  if (puzzle)document.querySelector(".pick").hidden=false;
+})();
+</script></body></html>

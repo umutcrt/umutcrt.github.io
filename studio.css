@@ -62,7 +62,10 @@ h1{font-size:clamp(40px,5.2vw,74px);line-height:1.13;letter-spacing:-.055em}
 .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.5vw,22px);padding-bottom:64px;align-items:start}
 article{--accent:#bfaaff;--tint:#352454;position:relative;min-width:0;border:1px solid #ffffff21;border-radius:26px;background:linear-gradient(170deg,var(--tint),#12182b 66%);overflow:hidden;padding:0 clamp(15px,1.5vw,24px) 5px}
 article:target{outline:2px solid var(--accent);outline-offset:4px}
-#lockle{--accent:#a5cbff;--tint:#163363}
+#lockle{--accent:#94ead5;--tint:#144645}
+#lockle .artwork{background:radial-gradient(ellipse at center,#44baa02e,transparent 66%)}
+#lockle .artwork img{width:min(59%,215px);border-radius:23%;box-shadow:0 13px 24px #0004}
+@media(max-width:600px){#lockle .artwork img{width:min(48%,185px)}}
 #sydra{--accent:#ffda86;--tint:#11334c}
 #echo{--accent:#7deaff;--tint:#282161}
 #echo .artwork{background:radial-gradient(ellipse at 35% 67%,#00dfff33,transparent 50%),radial-gradient(ellipse at 70% 33%,#a55aff40,transparent 50%)}

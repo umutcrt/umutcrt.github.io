@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockle · Support</title>
+<meta name="description" content="Get help with Lockle clues, daily puzzles, saves and restoring purchases.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/lockle/icon.png">
+<link rel="canonical" href="https://umutcrt.github.io/lockle/support.html">
+<meta property="og:title" content="Lockle · Support">
+<meta property="og:description" content="Get help with Lockle clues, daily puzzles, saves and restoring purchases.">
+<meta property="og:image" content="https://umutcrt.github.io/lockle/icon.png">
+<meta property="og:url" content="https://umutcrt.github.io/lockle/support.html"><meta property="og:type" content="website">
+<style>:root{color-scheme:light dark;--paper:#f5f2e9;--card:#fffdf6;--ink:#182e32;--accent:#086559;--dim:#536567;--line:#dcded5;--amber:#9c420d;--gold:#f3b951;--lift:#192d342a;--button:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,footer,.hero,.info{width:min(1120px,91%);margin:auto}
+header,footer,nav,.brand,.tools,.store,.pick,.plays,.totals,.keys,.digits{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px;padding:24px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);text-decoration:none;font:900 32px/1 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;letter-spacing:-1.8px;direction:ltr}
+.brand b{color:var(--accent)}.brand img{width:48px;height:48px;margin-right:12px;border-radius:24%;box-shadow:0 2px 5px var(--lift)}
+nav,.tools{flex-wrap:wrap;gap:clamp(14px,3vw,34px)}
+nav a,footer a{font-size:.925rem;font-weight:650;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+select{background:var(--card);border-radius:16px;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.91rem;padding:10px;min-height:44px;max-width:155px}
+footer{color:var(--dim);border-top:1px solid var(--line);font-size:.89rem}
+.hero{min-height:min(75vh,820px);display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(50px,7vw,100px) 0}
+h1,h2,p{margin:0}
+h1,h2,.keys,.digits,.pick button,.total{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif}
+h1{font-size:clamp(2.35rem,5.25vw,4.9rem);line-height:1.065;font-weight:850;letter-spacing:-.048em;text-wrap:balance;overflow-wrap:anywhere}
+h1:lang(ar),.doc h1:lang(ar){line-height:1.38;letter-spacing:0}
+h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3rem,2vw,1.65rem);overflow-wrap:anywhere}
+.over{color:var(--accent);font-size:1rem;font-weight:740;margin-bottom:17px}
+.lede{font-size:1.18rem;color:var(--dim);max-width:39ch;margin:24px 0 30px;line-height:1.55}
+.store{gap:14px;justify-content:center;width:fit-content;border-radius:20px;padding:16px 26px;background:var(--accent);color:var(--button);font-weight:700;text-decoration:none;box-shadow:0 5px 9px var(--lift);min-height:54px}
+.store svg{flex:none}
+.puzzle{display:grid;justify-items:center;gap:14px;min-width:0}
+.lock{width:min(83%,344px);position:relative;aspect-ratio:1.32;container-type:inline-size;direction:ltr;margin-top:8px}
+.arch{position:absolute;top:0;left:24%;width:52%;height:59%;border-radius:55% 55% 0 0/62% 62% 0 0;background:linear-gradient(125deg,#48595d,#f7fefd 24%,#99acad 49%,#659193 65%,#eff8f4 88%);box-shadow:inset 0 0 0 1px #647276,inset 0 1.4cqw 1.4cqw #fff8;transition:transform .42s cubic-bezier(.18,1.5,.29,1)}
+.arch:before{content:"";position:absolute;inset:9cqw 9cqw -1px;background:var(--paper);border-radius:19cqw 19cqw 0 0;box-shadow:0 -1px 2px #1236}
+.open .arch{transform:translate(-5%,-13%) rotate(-15deg);transform-origin:12% 95%}
+.keys{position:absolute;bottom:0;width:100%;height:51%;background:linear-gradient(#56646d,#253239 56%,#131e25);border-radius:12cqw;box-shadow:inset 0 2px 2px #ffffff75,0 1.5cqw #10191f,0 4.5cqw 6cqw #18292d42;gap:1.25cqw;padding:4cqw 6cqw}
+.keys b,.digits b{flex:1;display:grid;place-items:center}
+.keys b{font-size:13.5cqw;line-height:1;height:100%;font-weight:850;border-radius:3cqw;color:#1b3034;background:linear-gradient(#a7aba1,#fffdf0 26%,#fffdf2 62%,#adb3ac);box-shadow:inset 1px 2px 2px #fff9,0 0 0 1cqw #0a1519}
+.keys b:last-child{background:linear-gradient(#be7c21,#ffce68 22%,#ffe8a6 52%,#ffc356 82%,#b97813)}
+.open .keys b{background:linear-gradient(#48917a,#b6f9d9 38%,#91dbb9 79%,#589180)}
+.clue{width:min(100%,432px);background:var(--card);border-radius:24px;padding:14px 16px;margin-top:18px;text-align:center;border:1px solid var(--line)}
+.clue small{font-weight:650;color:var(--dim)}
+.digits{width:min(232px,90%);gap:10px;margin:10px auto;direction:ltr}.digits b{font-size:1.65rem;line-height:1.85;background:var(--paper);border-radius:13px}
+.totals{gap:16px;justify-content:space-evenly;font-size:.96rem;line-height:1.25;color:var(--accent);font-weight:640}
+.totals span:first-child{color:var(--amber)}
+.pick{width:min(100%,432px);gap:14px;direction:ltr}
+.pick button{cursor:pointer;min-height:58px;flex:1;font-weight:760;font-size:1.6rem;color:var(--ink);background:var(--card);border:none;border-radius:18px;box-shadow:2px 5px 10px var(--lift),inset 1px 2px #fff2;transition:transform .18s}
+.pick button:hover{transform:translateY(-2px)}.pick button:active{transform:translateY(1px)}
+.pick button.wrong{color:var(--amber);box-shadow:inset 0 0 0 2px currentColor}
+.pick button.right{color:var(--button);background:var(--accent)}
+#reply{max-width:44ch;min-height:3.2em;text-align:center;color:var(--accent);font-weight:640}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:40px 0 58px;border-top:1px solid var(--line)}
+.info p,.doc p{margin-top:.75em;color:var(--dim)}
+.doc{width:min(90%,735px);margin:clamp(40px,6vw,80px) auto}.doc h1{font-size:clamp(2.1rem,4.8vw,3.7rem);margin-bottom:14px}
+.doc .over{font-size:.95rem;margin-bottom:1em}.doc section{padding:26px 0;border-top:1px solid var(--line);margin-top:8px}
+.doc .lead{font-size:1.13rem;padding:8px 0 24px;color:var(--ink)}
+.doc .links{display:flex;gap:18px;flex-wrap:wrap;font-size:.94rem;margin-top:12px}.doc a{overflow-wrap:anywhere}
+@media(max-width:780px){header{padding:16px 0;gap:8px}.brand{font-size:27px}.brand img{width:40px;height:40px;margin-right:9px}.tools{display:contents}.tools nav{display:none}
+.hero{grid-template-columns:1fr;gap:18px;text-align:center;padding:32px 0 28px}.intro{display:contents}.hero .over{margin:0}.hero .lede{margin:0 auto 4px;font-size:1.035rem;max-width:39ch}.hero h1{font-size:clamp(2.1rem,7.3vw,3.4rem)}.store{margin:auto;grid-row:5}.puzzle{gap:12px}
+.lock{width:min(68%,285px)}.clue{padding:10px 14px;margin-top:12px}.digits b{font-size:1.36rem}.pick button{min-height:52px}.digits{margin:6px auto}.info{grid-template-columns:1fr;gap:24px;padding:32px 0}footer{gap:8px;justify-content:center}footer nav{justify-content:center;gap:14px}footer nav a{font-size:.86rem}}
+@media(prefers-color-scheme:dark){:root{--paper:#172429;--card:#26373b;--ink:#fcf8ee;--accent:#78e3c8;--dim:#bdcecb;--amber:#ffbd72;--line:#394b4f;--button:#102a26;--lift:#030c1090}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+</style></head>
+<body data-title="support">
+<header><a class="brand" data-page href="/lockle/" dir="ltr"><img src="/lockle/icon.png" alt="" width="48" height="48">lockle<b>.</b></a><div class="tools"><nav><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></nav><select hidden id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ru" lang="ru">Русский</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option></select></div></header>
+<main class="doc"><h1><span data-t="support">Support</span></h1><p class="lead"><span data-t="goal">Find four different digits in eight tries. Zero can come first.</span></p><section><h2><span data-t="play">How to play</span></h2><p><span data-t="hit">A digit matches both the code and its position.</span></p><p><span data-t="miss">A digit is in the code, but in another position. Only totals are shown.</span></p></section>
+<section><h2><span data-t="edit">Edit a guess</span></h2><p><span data-t="howEdit">When the wheels are empty, tap a previous guess to reuse it. Swipe up or down on a filled wheel to change one digit.</span></p><p><span data-t="howNotes">Use the pencil to mark a digit as possible, excluded or clear. Notes never block a guess.</span></p></section>
+<section><h2><span data-t="daily">Daily puzzle</span></h2><p><span data-t="dailyDesc">One free puzzle per day, separate from classic games. A new code appears at local midnight.</span></p></section>
+<section><h2><span data-t="classic">Classic</span></h2><p><span data-t="quota">Three new games at midnight. You can still open the daily puzzle.</span></p><p><span data-t="save">Go back to save your progress. Discarding a classic game before the first guess returns its credit.</span></p></section>
+<section><h2><span data-t="restoreTitle">Restore purchase</span></h2><p><span data-t="buy">Play unlimited classic games without rewarded ads. The daily puzzle stays free for everyone.</span></p><p><span data-t="restore">Use the Apple Account that made the purchase. Open Unlimited on the home screen and select Restore purchase. If access is missing, check your connection and contact us with your iOS and app versions. Never send passwords or card details.</span></p></section>
+<section><h2><span data-t="contact">Contact</span></h2><a dir="ltr" href="mailto:umutcorut@gmail.com?subject=Lockle">umutcorut@gmail.com</a></section>
+</main>
+<footer><a data-page href="/"><span data-t="others">Other games</span></a><nav><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></nav><span>© 2026 Umut Cörüt</span></footer>
+<script type="application/json" id="text">{
+ "en": {
+  "buy": "Play unlimited classic games without rewarded ads. The daily puzzle stays free for everyone.",
+  "classic": "Classic",
+  "contact": "Contact",
+  "daily": "Daily puzzle",
+  "dailyDesc": "One free puzzle per day, separate from classic games. A new code appears at local midnight.",
+  "edit": "Edit a guess",
+  "goal": "Find four different digits in eight tries. Zero can come first.",
+  "hit": "A digit matches both the code and its position.",
+  "howEdit": "When the wheels are empty, tap a previous guess to reuse it. Swipe up or down on a filled wheel to change one digit.",
+  "howNotes": "Use the pencil to mark a digit as possible, excluded or clear. Notes never block a guess.",
+  "language": "Language",
+  "miss": "A digit is in the code, but in another position. Only totals are shown.",
+  "others": "Other games",
+  "play": "How to play",
+  "priv": "Privacy policy",
+  "quota": "Three new games at midnight. You can still open the daily puzzle.",
+  "restore": "Use the Apple Account that made the purchase. Open Unlimited on the home screen and select Restore purchase. If access is missing, check your connection and contact us with your iOS and app versions. Never send passwords or card details.",
+  "restoreTitle": "Restore purchase",
+  "save": "Go back to save your progress. Discarding a classic game before the first guess returns its credit.",
+  "support": "Support"
+ },
+ "tr": {
+  "buy": "Reklam izlemeden sınırsız klasik oyun oyna. Günün şifresi herkese ücretsiz.",
+  "classic": "Klasik",
+  "contact": "İletişim",
+  "daily": "Günün şifresi",
+  "dailyDesc": "Her gün klasik haklarından bağımsız bir ücretsiz şifre var. Şifre yerel saatle gece yarısında yenilenir.",
+  "edit": "Tahmini düzenle",
+  "goal": "Sekiz denemede dört farklı rakamı bul. İlk rakam sıfır olabilir.",
+  "hit": "Rakam şifrede var ve yeri doğru.",
+  "howEdit": "Haneler boşken önceki bir satıra dokunarak o tahmini kopyala. Bir rakamı değiştirmek için yukarı veya aşağı kaydır.",
+  "howNotes": "Kalemi aç. Bir rakama dokunarak olası olarak işaretle, tekrar dokunarak ele, üçüncü dokunuşta işareti sil. Notlar girişini engellemez.",
+  "language": "Dil",
+  "miss": "Rakam şifrede var ama yeri yanlış. Sayaçlar yalnızca toplamları gösterir.",
+  "others": "Diğer oyunlar",
+  "play": "Nasıl oynanır?",
+  "priv": "Gizlilik politikası",
+  "quota": "Gece yarısında üç yeni hak kazanacaksın. Günün şifresine hâlâ erişebilirsin.",
+  "restore": "Satın aldığın Apple Hesabını kullan. Ana ekranda Sınırsız oyna’ya dokun ve satın almayı geri yükle. Erişim açılmazsa bağlantını kontrol et. Bize iOS ve uygulama sürümünü yazarak ulaşabilirsin. Parola veya kart bilgisi gönderme.",
+  "restoreTitle": "Satın almayı geri yükle",
+  "save": "Geri döndüğünde ilerlemen kaydedilir. İlk tahminden önce klasik oyunu silersen hakkını geri alırsın.",
+  "support": "Destek"
+ },
+ "de": {
+  "buy": "Spiele unbegrenzt im klassischen Modus ohne Bonuswerbung. Das Tagesrätsel bleibt für alle kostenlos.",
+  "classic": "Klassisch",
+  "contact": "Kontakt",
+  "daily": "Tagesrätsel",
+  "dailyDesc": "Ein kostenloses Tagesrätsel zusätzlich zum klassischen Modus. Um Mitternacht Ortszeit gibt es einen neuen Code.",
+  "edit": "Tipp bearbeiten",
+  "goal": "Finde vier verschiedene Ziffern in acht Versuchen. Die Null darf vorne stehen.",
+  "hit": "Die Ziffer steht an der richtigen Stelle.",
+  "howEdit": "Tippe bei leeren Feldern auf einen früheren Tipp, um ihn zu übernehmen. Wische auf einer Ziffer nach oben oder unten, um sie zu ändern.",
+  "howNotes": "Markiere mit dem Stift Ziffern als möglich oder ausgeschlossen oder entferne die Markierung. Notizen sperren keine Eingabe.",
+  "language": "Sprache",
+  "miss": "Die Ziffer kommt im Code vor, aber an einer anderen Stelle. Du siehst nur die Anzahl.",
+  "others": "Weitere Spiele",
+  "play": "Anleitung",
+  "priv": "Datenschutz",
+  "quota": "Um Mitternacht bekommst du drei neue Spiele. Das Tagesrätsel ist weiterhin verfügbar.",
+  "restore": "Nutze den Apple Account des Kaufs. Öffne auf der Startseite die Option für unbegrenztes Spielen und stelle den Kauf wieder her. Prüfe bei Problemen die Verbindung und sende uns die iOS- und App-Version. Keine Passwörter oder Kartendaten senden.",
+  "restoreTitle": "Kauf wiederherstellen",
+  "save": "Geh zurück, um zu speichern. Verwirfst du ein klassisches Spiel vor dem ersten Tipp, bekommst du es zurück.",
+  "support": "Hilfe"
+ },
+ "fr": {
+  "buy": "Joue en mode classique sans limite ni pub avec récompense. Le défi du jour reste gratuit pour tous.",
+  "classic": "Classique",
+  "contact": "Contact",
+  "daily": "Défi du jour",
+  "dailyDesc": "Un défi gratuit par jour en plus des parties classiques. Le code change à minuit, heure locale.",
+  "edit": "Modifier un essai",
+  "goal": "Trouve quatre chiffres différents en huit essais. Le zéro peut être en tête.",
+  "hit": "Le chiffre est à la bonne place.",
+  "howEdit": "Quand les cases sont vides, touche une ligne pour la reprendre. Fais glisser un chiffre vers le haut ou le bas pour le changer.",
+  "howNotes": "Avec le crayon, marque un chiffre comme possible ou éliminé, ou retire la marque. Les notes ne bloquent aucune saisie.",
+  "language": "Langue",
+  "miss": "Le chiffre figure dans le code, mais ailleurs. Seuls les totaux sont indiqués.",
+  "others": "Autres jeux",
+  "play": "Règles",
+  "priv": "Politique de confidentialité",
+  "quota": "Trois nouvelles parties à minuit. Le défi du jour reste accessible.",
+  "restore": "Utilise le compte Apple de l’achat. Ouvre le mode illimité depuis l’accueil puis restaure l’achat. Si besoin, vérifie ta connexion et indique-nous les versions d’iOS et de l’app. N’envoie aucun mot de passe ni numéro de carte.",
+  "restoreTitle": "Restaurer l’achat",
+  "save": "Reviens en arrière pour sauvegarder. Si tu abandonnes une partie classique avant le premier essai, tu récupères ton crédit.",
+  "support": "Assistance"
+ },
+ "es": {
+  "buy": "Juega partidas clásicas sin límites ni anuncios con recompensa. El reto diario sigue siendo gratis para todos.",
+  "classic": "Clásico",
+  "contact": "Contacto",
+  "daily": "Reto diario",
+  "dailyDesc": "Un reto gratis al día además de las partidas clásicas. Nuevo código a medianoche, hora local.",
+  "edit": "Editar intento",
+  "goal": "Encuentra cuatro cifras distintas en ocho intentos. El cero puede ir al principio.",
+  "hit": "La cifra está en la posición correcta.",
+  "howEdit": "Con las casillas vacías, toca un intento anterior para copiarlo. Desliza una cifra hacia arriba o abajo para cambiarla.",
+  "howNotes": "Usa el lápiz para marcar una cifra como posible o descartada, o para quitar la marca. Las notas no bloquean las cifras.",
+  "language": "Idioma",
+  "miss": "La cifra está en el código, pero en otra posición. Solo se muestran los totales.",
+  "others": "Otros juegos",
+  "play": "Cómo jugar",
+  "priv": "Política de privacidad",
+  "quota": "Tres partidas nuevas a medianoche. Aún puedes abrir el reto diario.",
+  "restore": "Usa la cuenta de Apple de la compra. Abre la opción de partidas ilimitadas en el inicio y restaura la compra. Si no funciona, revisa tu conexión y envíanos las versiones de iOS y de la app. No envíes contraseñas ni datos de tarjetas.",
+  "restoreTitle": "Restaurar compra",
+  "save": "Vuelve atrás para guardar. Si abandonas una partida clásica antes del primer intento, recuperas el crédito.",
+  "support": "Ayuda"
+ },
+ "it": {
+  "buy": "Gioca senza limiti in modalità classica senza annunci con premio. La sfida del giorno resta gratuita per tutti.",
+  "classic": "Classico",
+  "contact": "Contatti",
+  "daily": "Sfida del giorno",
+  "dailyDesc": "Una sfida gratuita al giorno oltre alle partite classiche. Il codice cambia a mezzanotte, ora locale.",
+  "edit": "Modifica un tentativo",
+  "goal": "Trova quattro cifre diverse in otto tentativi. Lo zero può essere la prima cifra.",
+  "hit": "La cifra è al posto giusto.",
+  "howEdit": "Quando le caselle sono vuote, tocca un tentativo per copiarlo. Scorri verso l’alto o il basso su una cifra per cambiarla.",
+  "howNotes": "Con la matita puoi segnare una cifra come possibile o esclusa o togliere il segno. Le note non bloccano le cifre.",
+  "language": "Lingua",
+  "miss": "La cifra è nel codice, ma in un’altra posizione. Vedi solo i totali.",
+  "others": "Altri giochi",
+  "play": "Come si gioca",
+  "priv": "Informativa sulla privacy",
+  "quota": "Tre nuove partite a mezzanotte. Puoi ancora aprire la sfida del giorno.",
+  "restore": "Usa l’Apple Account con cui hai effettuato l’acquisto. Dalla schermata iniziale apri il gioco illimitato e ripristina l’acquisto. In caso di problemi controlla la connessione e inviaci le versioni di iOS e dell’app. Non inviare password o dati della carta.",
+  "restoreTitle": "Ripristina acquisto",
+  "save": "Torna indietro per salvare. Se abbandoni una partita classica prima del primo tentativo, recuperi il credito.",
+  "support": "Assistenza"
+ },
+ "pt-BR": {
+  "buy": "Jogue partidas clássicas sem limites nem anúncios com recompensa. O desafio diário continua grátis para todos.",
+  "classic": "Clássico",
+  "contact": "Contato",
+  "daily": "Desafio diário",
+  "dailyDesc": "Um desafio grátis por dia além das partidas clássicas. O código muda à meia-noite, no horário local.",
+  "edit": "Editar palpite",
+  "goal": "Descubra quatro dígitos diferentes em oito tentativas. O zero pode vir primeiro.",
+  "hit": "O dígito está na posição certa.",
+  "howEdit": "Com os campos vazios, toque em um palpite anterior para copiá-lo. Deslize o dígito para cima ou para baixo para trocá-lo.",
+  "howNotes": "Use o lápis para marcar um dígito como possível ou eliminado ou para tirar a marca. As notas não bloqueiam palpites.",
+  "language": "Idioma",
+  "miss": "O dígito está no código, mas em outra posição. Você só vê os totais.",
+  "others": "Outros jogos",
+  "play": "Como jogar",
+  "priv": "Política de privacidade",
+  "quota": "Três novas partidas à meia-noite. Você ainda pode abrir o desafio diário.",
+  "restore": "Use a Conta Apple da compra. Abra a opção de partidas ilimitadas na tela inicial e restaure a compra. Se não funcionar, verifique a conexão e envie as versões do iOS e do app. Não envie senhas nem dados de cartão.",
+  "restoreTitle": "Restaurar compra",
+  "save": "Volte para salvar. Se desistir da partida clássica antes do primeiro palpite, você recupera o crédito.",
+  "support": "Suporte"
+ },
+ "ru": {
+  "buy": "Играйте в классическом режиме без ограничений и рекламы за награду. Код дня остаётся бесплатным для всех.",
+  "classic": "Классика",
+  "contact": "Связаться",
+  "daily": "Код дня",
+  "dailyDesc": "Каждый день доступна бесплатная задача помимо классических игр. Код меняется в полночь по местному времени.",
+  "edit": "Изменить вариант",
+  "goal": "Угадайте четыре разные цифры за восемь попыток. Ноль может стоять первым.",
+  "hit": "Цифра и её позиция верны.",
+  "howEdit": "Если поля пусты, коснитесь прошлой строки, чтобы скопировать её. Проведите вверх или вниз по цифре, чтобы изменить её.",
+  "howNotes": "Карандашом можно пометить цифру как возможную, исключить её или убрать отметку. Заметки не мешают вводу.",
+  "language": "Язык",
+  "miss": "Цифра есть в коде, но стоит в другом месте. Видно только количество цифр.",
+  "others": "Другие игры",
+  "play": "Как играть",
+  "priv": "Политика конфиденциальности",
+  "quota": "В полночь появятся три новые игры. Код дня по-прежнему доступен.",
+  "restore": "Используйте Аккаунт Apple, с которого совершили покупку. На главном экране откройте безлимитную игру и восстановите покупку. Проверьте подключение и при необходимости сообщите нам версии iOS и приложения. Не отправляйте пароли и данные карт.",
+  "restoreTitle": "Восстановить покупку",
+  "save": "Вернитесь назад для сохранения. Если бросить классическую игру до первой попытки, вы получите игру обратно.",
+  "support": "Поддержка"
+ },
+ "ja": {
+  "buy": "広告を見ずにクラシックを何度でも遊べます。今日の問題は引き続き誰でも無料です。",
+  "classic": "クラシック",
+  "contact": "お問い合わせ",
+  "daily": "今日の問題",
+  "dailyDesc": "クラシックとは別に毎日1問無料で遊べます。現地時間の午前0時に新しい問題が出ます。",
+  "edit": "回答の編集",
+  "goal": "異なる4つの数字を8回以内に当てよう。先頭が0の場合もあります。",
+  "hit": "数字も位置も合っています。",
+  "howEdit": "入力欄が空のときは以前の回答をタップしてコピーできます。数字を上下にスワイプすると変更できます。",
+  "howNotes": "鉛筆を使って数字を候補、候補外、印なしに切り替えられます。印を付けても入力できます。",
+  "language": "言語",
+  "miss": "数字は暗証番号に含まれますが、位置が違います。表示されるのは個数だけです。",
+  "others": "ほかのゲーム",
+  "play": "遊び方",
+  "priv": "プライバシーポリシー",
+  "quota": "午前0時に3回分追加されます。今日の問題は引き続き開けます。",
+  "restore": "購入時のApple Accountを使ってください。ホーム画面で無制限プレイを開き、購入を復元してください。解決しない場合は接続を確認し、iOSとアプリのバージョンをお知らせください。パスワードやカード情報は不要です。",
+  "restoreTitle": "購入を復元",
+  "save": "戻ると進行状況が保存されます。クラシックで最初の回答前にゲームを破棄すると、残り回数が元に戻ります。",
+  "support": "サポート"
+ },
+ "ko": {
+  "buy": "보상형 광고 없이 클래식을 무제한으로 즐기세요. 오늘의 문제는 누구나 계속 무료로 풀 수 있습니다.",
+  "classic": "클래식",
+  "contact": "문의",
+  "daily": "오늘의 문제",
+  "dailyDesc": "클래식과 별도로 하루 한 문제를 무료로 풀 수 있어요. 현지 시각 자정에 새 문제가 나옵니다.",
+  "edit": "답 수정",
+  "goal": "서로 다른 숫자 4개를 여덟 번 안에 맞히세요. 첫 숫자는 0일 수도 있어요.",
+  "hit": "숫자와 위치가 모두 맞습니다.",
+  "howEdit": "입력란이 비어 있을 때 이전 답을 누르면 복사됩니다. 숫자를 위아래로 밀어 바꿀 수 있어요.",
+  "howNotes": "연필로 숫자를 후보로 표시하거나 제외하거나 표시를 지우세요. 메모해도 숫자를 입력할 수 있어요.",
+  "language": "언어",
+  "miss": "비밀번호에 있는 숫자지만 위치가 다릅니다. 개수만 표시됩니다.",
+  "others": "다른 게임",
+  "play": "게임 방법",
+  "priv": "개인정보 처리방침",
+  "quota": "자정에 게임 3회가 추가됩니다. 오늘의 문제는 계속 열 수 있어요.",
+  "restore": "구입할 때 사용한 Apple 계정으로 홈 화면에서 무제한 플레이를 열고 구입을 복원하세요. 문제가 계속되면 연결을 확인하고 iOS 및 앱 버전을 알려 주세요. 암호나 카드 정보는 보내지 마세요.",
+  "restoreTitle": "구매 복원",
+  "save": "뒤로 가면 진행 상황이 저장됩니다. 클래식에서 첫 시도 전에 포기하면 게임 횟수가 복구됩니다.",
+  "support": "지원"
+ },
+ "zh-Hans": {
+  "buy": "无需观看激励广告，畅玩经典模式，不限次数。每日挑战仍对所有人免费。",
+  "classic": "经典",
+  "contact": "联系我们",
+  "daily": "每日挑战",
+  "dailyDesc": "除经典模式外，每天还有一道免费谜题。当地时间午夜更新密码。",
+  "edit": "修改猜测",
+  "goal": "在八次内猜出四个各不相同的数字。第一位可以是零。",
+  "hit": "数字和位置都正确。",
+  "howEdit": "输入栏为空时，轻点之前的猜测即可复制。上下轻扫某个数字即可更改它。",
+  "howNotes": "用铅笔将数字标为可能、已排除或清除标记。笔记不会限制输入。",
+  "language": "语言",
+  "miss": "密码里有这个数字，但位置不对。只显示总数。",
+  "others": "其他游戏",
+  "play": "玩法",
+  "priv": "隐私政策",
+  "quota": "午夜会增加三局机会。你仍可打开每日挑战。",
+  "restore": "请使用购买时的 Apple 账户，在主屏幕上打开无限畅玩选项，然后恢复购买。如仍有问题，请检查网络并告知我们 iOS 和应用版本。请勿发送密码或银行卡信息。",
+  "restoreTitle": "恢复购买",
+  "save": "返回即可保存进度。在经典模式下，首次提交前放弃会返还本局次数。",
+  "support": "支持"
+ },
+ "ar": {
+  "buy": "العب في الوضع الكلاسيكي بلا حدود ودون إعلانات بمكافآت. يبقى لغز اليوم مجانيًا للجميع.",
+  "classic": "كلاسيكي",
+  "contact": "اتصل بنا",
+  "daily": "لغز اليوم",
+  "dailyDesc": "لغز مجاني كل يوم إضافة إلى الألعاب الكلاسيكية. يتغير الرمز عند منتصف الليل بالتوقيت المحلي.",
+  "edit": "تعديل المحاولة",
+  "goal": "اكتشف أربعة أرقام مختلفة في ثماني محاولات. قد يكون الصفر أول رقم.",
+  "hit": "الرقم صحيح وفي مكانه.",
+  "howEdit": "عندما تكون الخانات فارغة اضغط على محاولة سابقة لنسخها. اسحب الرقم لأعلى أو لأسفل لتغييره.",
+  "howNotes": "استخدم القلم لتحديد رقم كمحتمل أو مستبعد أو لمسح العلامة. لا تمنع الملاحظات إدخال الأرقام.",
+  "language": "اللغة",
+  "miss": "الرقم موجود في الرمز لكن في مكان آخر. يظهر العدد الإجمالي فقط.",
+  "others": "ألعاب أخرى",
+  "play": "طريقة اللعب",
+  "priv": "سياسة الخصوصية",
+  "quota": "ثلاث ألعاب جديدة عند منتصف الليل. لا يزال بإمكانك فتح لغز اليوم.",
+  "restore": "استخدم حساب Apple الذي اشتريت به. افتح اللعب بلا حدود من الشاشة الرئيسية ثم استعد الشراء. إذا استمرت المشكلة فتحقق من الاتصال وأرسل إلينا إصداري iOS والتطبيق. لا ترسل كلمات مرور أو بيانات بطاقات.",
+  "restoreTitle": "استعادة الشراء",
+  "save": "ارجع لحفظ تقدّمك. إذا تركت اللعبة الكلاسيكية قبل المحاولة الأولى تستعيد رصيدها.",
+  "support": "الدعم"
+ }
+}</script>
+<script>(() => {
+  const languages = JSON.parse(document.getElementById('text').textContent);
+  const select = document.getElementById("lang");
+  const url = new URL(location.href);
+  const match = v => ({zh:'zh-Hans',pt:'pt-BR'}[v] || (Object.hasOwn(languages,v) && v));
+  const locale = v => match(String(v || '').toLowerCase().split(/[-_]/)[0]);
+  const pref = locale(url.searchParams.get("lang")) || (navigator.languages || [navigator.language]).map(locale).find(Boolean) || 'en';
+  let choice;
+  const all = sel => document.querySelectorAll(sel);
+  const puzzle = document.querySelector(".puzzle");
+  const buttons = all(".pick button");
+  function answer(i){
+    const t = languages[select.value];
+    choice = i;
+    const solved = i === 0;
+    document.querySelector("#last").textContent = String(i);
+    document.querySelector(".lock").classList.toggle('open',solved);
+    buttons.forEach(b => {
+      const selected = Number(b.value)===i;
+      b.classList.toggle('right',selected && solved);
+      b.classList.toggle('wrong',selected && !solved);
+      b.setAttribute('aria-pressed',String(selected));
+      b.setAttribute('aria-disabled',String(solved));
+    });
+    const trial = "7508", target = "573" + i;
+    let exact=0, misplaced=0;
+    [...trial].forEach((d,k)=>{ if(d===target[k])exact++;else if(target.includes(d))misplaced++; });
+    document.querySelector('#reply').textContent = solved ? t.solved+' '+t.why :
+      t.with+' '+i+' · '+t.mis+' '+misplaced+' · '+t.exact+' '+exact+'. '+t.try;
+  }
+  function display(code){
+    const t = languages[code];
+    select.value = code;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    select.setAttribute('aria-label', t.language);
+    all('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]});
+    document.title='Lockle · '+t[document.body.dataset.title];
+    all('a[data-page]').forEach(a=>{
+      const to = new URL(a.href);
+      to.searchParams.set('lang',code);
+      a.href=to.href;
+    });
+    const date = document.querySelector('time');
+    if(date) date.textContent=new Intl.DateTimeFormat(code,{dateStyle:'long',timeZone:'UTC'}).format(new Date(date.dateTime+'T00:00:00Z'));
+    if(puzzle && choice!==undefined)answer(choice);
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{if(choice!==0)answer(Number(b.value))}));
+  select.addEventListener('change',()=>{
+    const code=select.value;
+    display(code);
+    url.searchParams.set('lang',code);
+    if(location.protocol.startsWith('http'))history.replaceState(null,'',url);
+  });
+  display(pref);
+  select.hidden=false;
+  if (puzzle)document.querySelector(".pick").hidden=false;
+})();
+</script></body></html>
