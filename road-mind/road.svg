@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061329"/><stop offset=".65" stop-color="#0f4b68"/><stop offset="1" stop-color="#fcad82"/></linearGradient>
+ <linearGradient id="asphalt" x2="0" y2="1"><stop stop-color="#314661"/><stop offset="1" stop-color="#081728"/></linearGradient>
+ <linearGradient id="lane" x2="0" y2="1"><stop stop-color="#00fbea" stop-opacity=".6"/><stop offset="1" stop-color="#3deabd" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#b2d5e9"/><stop offset=".4" stop-color="#587894"/><stop offset=".41" stop-color="#375674"/><stop offset="1" stop-color="#15233b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffdc8a"/><stop offset="1" stop-color="#ff9455" stop-opacity="0"/></radialGradient>
+ <pattern id="windows" width="17" height="24" patternUnits="userSpaceOnUse"><path stroke="#ffbf86" stroke-opacity=".55" stroke-width="3" d="M2 7h6"/><path stroke="#6cbcd8" stroke-opacity=".45" stroke-width="2" d="M11 19h4"/></pattern>
+ <g id="city"><path fill="#0b2138" d="M0 258V87h34v33h27v-9h20v58h28V98h26V81h20v17h10v107h23v-56h29v44h23v-26h12v19h12v72Z"/><path fill="url(#windows)" d="M0 111h28v139H0zm64 15h11v90H64zm51-20h42v128h-42zm77 55h20v60h-20zm50 39h17v39h-17z"/></g>
+ <g id="car">
+  <rect x="-91" y="-8" width="32" height="30" rx="8" fill="#060b18"/><rect x="59" y="-8" width="32" height="30" rx="8" fill="#060b18"/>
+  <path fill="#14253a" d="M-67-58l-36-8q-9 6 2 13l28 5h146l28-5q11-7 2-13l-36 8Z"/>
+  <path fill="url(#body)" d="M-89 11Q-99-5-93-44l15-15 20-33q11-13 58-12t58 12l20 33 15 15q6 39-4 55Z"/>
+  <path fill="#0d2239" d="M-68-57l19-31q7-8 49-8t49 8l19 31Z"/>
+  <path fill="#355a77" d="M-62-60l16-26q8-6 43-6h36Z"/>
+  <path stroke="#ff4e55" stroke-width="9" d="M-88-39l33 4 8 8h18m117-12-33 4-8 8H29"/>
+  <path stroke="#ffe5cd" stroke-width="2" d="M-87-40l32 4m142-4-32 4"/>
+  <path stroke="#ff6060" stroke-width="4" d="M-22-90h44"/><path stroke="#8fb4cb" stroke-width="3" d="M-65 1H65"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v266H0z"/><circle cx="457" cy="177" r="107" fill="url(#halo)"/><circle cx="457" cy="177" r="33" fill="#ffe197"/>
+<path fill="#30536a" d="M0 200l125-50 95 44 54-16 51 27 55-10 38 6 71-19 33-16 198 60v55H0Z"/>
+<use href="#city"/><use href="#city" transform="translate(720 14) scale(-.85 .93)"/>
+<path fill="#071d32" d="M0 239l362 8 358-12v285H0Z"/><path fill="url(#asphalt)" d="M302 244h123L870 441v79H-150v-79Z"/>
+<path fill="url(#lane)" d="M342 247h36l190 273H152Z"/>
+<path stroke="#51f9db" stroke-width="5" d="M332 262L150 520m238-258 182 258"/>
+<path stroke="#c4e7fb" stroke-width="6" stroke-dasharray="36 26" d="M-24 481l318-220m450 220L426 261"/>
+<path stroke="#80abc7" stroke-width="4" d="M0 277l245-22m475 22-245-22"/>
+<path stroke="#152b3d" stroke-width="9" d="M572 259V86q0-9-9-9h-72"/>
+<rect x="480" y="62" width="47" height="116" rx="13" fill="#08192b" stroke="#698fa9" stroke-width="3"/>
+<circle cx="504" cy="85" r="34" fill="url(#halo)" opacity=".6"/><circle cx="504" cy="85" r="13" fill="#ff675d"/><circle cx="504" cy="120" r="13" fill="#3e3b37"/><circle cx="504" cy="154" r="13" fill="#0f4145"/>
+<use href="#car" transform="translate(158 301) scale(.48)"/><ellipse cx="360" cy="383" rx="126" ry="13" fill="#081326" opacity=".72"/><use href="#car" transform="translate(360 359)"/>
+<g stroke="#67ffe5" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+ <path d="M238 269v-30h31m182 0h31v30m0 98v30h-31m-182 0h-31v-30"/>
+ <path d="M464 67V48h19m42 0h19v19m0 109v17h-19m-42 0h-19v-17"/>
+</g>
+<path stroke="#65edd6" stroke-width="3" stroke-linecap="round" d="M322 442q38-13 76 0m-96 23q58-22 116 0m-134 25q76-28 152 0"/>
+</svg>
