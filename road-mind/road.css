@@ -1,24 +1,3 @@
-#road-mind{--accent:#73ffe2;--tint:#043954;background:radial-gradient(ellipse at 50% 15%,#14778b,transparent 49%),linear-gradient(160deg,#103955,#111b36 80%)}
-#road-mind .artwork img{width:59%;height:auto;border-radius:23%;box-shadow:0 12px 26px #01132180}
-@media(min-width:1000px){
- .home .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
- .home .shelf .artwork{height:clamp(166px,16.45vw,211px);aspect-ratio:auto;margin:0;grid-template:100% / 100%}
- .home .shelf :is(#block-trap,#sydra) .artwork img{width:100%;height:91%;max-height:none;object-fit:contain}
- .home .shelf article{padding-inline:clamp(18px,2vw,28px)}
- .home .shelf .genre{min-height:2.1em}
- .home .shelf article h2{font-size:clamp(21px,2vw,28px)}
- .home .shelf .artwork img{min-height:0;height:91%;max-height:100%;object-fit:contain}
- .home .shelf #road-mind .artwork img,.home .shelf #echo .artwork img,.home .shelf #lockle .artwork img,.home .shelf #lulypop .artwork img{width:50%;height:auto}
-}
-@media(max-width:999px){
- #road-mind{grid-column:1/-1}
- #road-mind .poster{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:0 2%;padding-block:10px}
- #road-mind .artwork{grid-row:1/4;margin:0;aspect-ratio:auto}
- #road-mind .artwork img{width:clamp(84px,23vw,180px)}
- .home .shelf #road-mind .genre{align-self:end;min-height:0}
- .home .shelf #road-mind h2{font-size:clamp(22px,5vw,37px);min-height:0;margin:4px 0 9px}
- #road-mind .store{align-self:start;max-width:260px}
-}
 .rm{--a:#69f7de;--glow:0,144,163;background:radial-gradient(ellipse at 75% 10%,#0844588c,transparent 40%),var(--base)}
 .rm .hero{grid-template-columns:45fr 55fr}
 .rm .lead h1{font-size:clamp(46px,6.7vw,84px);letter-spacing:-.055em}
@@ -34,5 +13,5 @@
 .rm .contents a{color:var(--a);text-underline-offset:.21em}
 .rm .refs{margin:26px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
 @media(max-width:800px){.rm .hero{display:flex;flex-direction:column;gap:28px;align-items:stretch}.rm .lead>p:not(.eyebrow){max-width:50ch}.rm .scene{max-width:560px;align-self:center}.rm .lead h1[dir]{text-align:start}.rm .actions{gap:8px}.rm .actions a{font-size:15px;padding:10px 12px}}
-@media(max-width:750px){.rm nav a.wide,.home nav a.wide{display:none}}
-@media(max-width:480px){.rm nav>a,.home nav>a{display:none}.rm .columns{display:grid;grid-template-columns:1fr;gap:20px}.rm .document{font-size:16px}}
+@media(max-width:750px){.rm nav a.wide{display:none}}
+@media(max-width:480px){.rm nav>a{display:none}.rm .columns{display:grid;grid-template-columns:1fr;gap:20px}.rm .document{font-size:16px}}

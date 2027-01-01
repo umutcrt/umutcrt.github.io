@@ -35,6 +35,9 @@ h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3re
 .lede{font-size:1.18rem;color:var(--dim);max-width:39ch;margin:24px 0 30px;line-height:1.55}
 .store{gap:14px;justify-content:center;width:fit-content;border-radius:20px;padding:16px 26px;background:var(--accent);color:var(--button);font-weight:700;text-decoration:none;box-shadow:0 5px 9px var(--lift);min-height:54px}
 .store svg{flex:none}
+.actions{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;max-width:100%;overflow-wrap:anywhere}
+.actions a:not(.store){display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;min-height:46px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:600}
+.actions a:not(.store):hover{border-color:var(--accent)}
 .puzzle{display:grid;justify-items:center;gap:14px;min-width:0}
 .lock{width:min(83%,344px);position:relative;aspect-ratio:1.32;container-type:inline-size;direction:ltr;margin-top:8px}
 .arch{position:absolute;top:0;left:24%;width:52%;height:59%;border-radius:55% 55% 0 0/62% 62% 0 0;background:linear-gradient(125deg,#48595d,#f7fefd 24%,#99acad 49%,#659193 65%,#eff8f4 88%);box-shadow:inset 0 0 0 1px #647276,inset 0 1.4cqw 1.4cqw #fff8;transition:transform .42s cubic-bezier(.18,1.5,.29,1)}
@@ -63,7 +66,7 @@ h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3re
 .doc .lead{font-size:1.13rem;padding:8px 0 24px;color:var(--ink)}
 .doc .links{display:flex;gap:18px;flex-wrap:wrap;font-size:.94rem;margin-top:12px}.doc a{overflow-wrap:anywhere}
 @media(max-width:780px){header{padding:16px 0;gap:8px}.brand{font-size:27px}.brand img{width:40px;height:40px;margin-right:9px}.tools{display:contents}.tools nav{display:none}
-.hero{grid-template-columns:1fr;gap:18px;text-align:center;padding:32px 0 28px}.intro{display:contents}.hero .over{margin:0}.hero .lede{margin:0 auto 4px;font-size:1.035rem;max-width:39ch}.hero h1{font-size:clamp(2.1rem,7.3vw,3.4rem)}.store{margin:auto;grid-row:5}.puzzle{gap:12px}
+.hero{grid-template-columns:1fr;gap:18px;text-align:center;padding:32px 0 28px}.intro{display:contents}.hero .over{margin:0}.hero .lede{margin:0 auto 4px;font-size:1.035rem;max-width:39ch}.hero h1{font-size:clamp(2.1rem,7.3vw,3.4rem)}.hero .actions{justify-content:center;grid-row:5}.puzzle{gap:12px}
 .lock{width:min(68%,285px)}.clue{padding:10px 14px;margin-top:12px}.digits b{font-size:1.36rem}.pick button{min-height:52px}.digits{margin:6px auto}.info{grid-template-columns:1fr;gap:24px;padding:32px 0}footer{gap:8px;justify-content:center}footer nav{justify-content:center;gap:14px}footer nav a{font-size:.86rem}}
 @media(prefers-color-scheme:dark){:root{--paper:#172429;--card:#26373b;--ink:#fcf8ee;--accent:#78e3c8;--dim:#bdcecb;--amber:#ffbd72;--line:#394b4f;--button:#102a26;--lift:#030c1090}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -73,7 +76,7 @@ h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3re
 <body data-title="title">
 <header><a class="brand" data-page href="/lockle/" dir="ltr"><img src="/lockle/icon.png" alt="" width="48" height="48">lockle<b>.</b></a><div class="tools"><nav><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></nav><select hidden id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ru" lang="ru">Русский</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option></select></div></header>
 <main><div class="hero"><div class="intro">
-<p class="over"><span data-t="tag">Four unique digits. Eight tries.</span></p><h1><span data-t="title">What is the last digit?</span></h1><p class="lede"><span data-t="hint">Choose the digit that fits both clues.</span></p><a class="store" href="https://apps.apple.com/app/id6764111010"><span data-t="store">View on the App Store</span><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<p class="over"><span data-t="tag">Four unique digits. Eight tries.</span></p><h1><span data-t="title">What is the last digit?</span></h1><p class="lede"><span data-t="hint">Choose the digit that fits both clues.</span></p><div class="actions"><a class="store" href="https://apps.apple.com/app/id6764111010"><span data-t="store">View on the App Store</span><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a data-page href="/lockle/support.html"><span data-t="support">Support</span></a><a data-page href="/lockle_legal/"><span data-t="priv">Privacy policy</span></a></div></div>
 <section class="puzzle" aria-labelledby="trial"><div class="lock" dir="ltr"><div class="arch"></div><div class="keys"><b>5</b><b>7</b><b>3</b><b id="last">?</b></div></div>
 <div class="clue"><small id="trial"><span data-t="ex">Example guess</span></small><div class="digits" dir="ltr"><b>7</b><b>5</b><b>0</b><b>8</b></div>
 <div class="totals"><span><bdi>○ 3</bdi> <span data-t="mis">Misplaced</span></span><span><bdi>✓ 0</bdi> <span data-t="exact">Exact</span></span></div></div>
@@ -126,7 +129,7 @@ h2{font-weight:760;line-height:1.24;letter-spacing:-.018em;font-size:clamp(1.3re
   "practice": "Alıştırma · Hak harcanmaz",
   "priv": "Gizlilik politikası",
   "solved": "Şifreyi çözdün.",
-  "store": "App Store’da gör",
+  "store": "App Store’dan indir",
   "support": "Destek",
   "tag": "Dört farklı rakam. Sekiz deneme.",
   "title": "Son rakam hangisi?",
